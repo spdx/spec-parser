@@ -91,13 +91,21 @@ def gen_mkdocs(model, outpath, cfg):
         "SupplyChain",
         "Operations",
         "FunctionalSafety",
+        "Cryptography",
     ]:
         if nsname in namespaces:
             filelines.extend(files[nsname])
             namespaces.remove(nsname)
 
+    # namespaces not in the hardwired order are appended alphabetically,
+    # so their pages are never left out of the navigation
     if namespaces:
-        logger.warning("The following namespaces were not processed for MkDocs generation: %s", ", ".join(namespaces))
+        logger.warning(
+            "The following namespaces have no hardwired order and are appended at the end of MkDocs navigation: %s",
+            ", ".join(sorted(namespaces)),
+        )
+        for nsname in sorted(namespaces):
+            filelines.extend(files[nsname])
 
     fn = outpath / "class-hierarchy.md"
     template = jinja.get_template("hierarchy.md.j2")
