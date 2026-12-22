@@ -20,6 +20,29 @@ class Model:
         self.individuals = dict()
         self.datatypes = dict()
 
+        # hardwired order of namespaces
+        self.namespace_order = (
+            "Core",
+            "Software",
+            "Security",
+            "Licensing",
+            "SimpleLicensing",
+            "ExpandedLicensing",
+            "Dataset",
+            "AI",
+            "Build",
+            "Lite",
+            "Extension",
+
+            "Cryptography",
+            "FunctionalSafety",
+            "Hardware",
+            "Operations",
+            "Service",
+            "SupplyChain",
+
+        )
+
         if inpath is not None:
             self.load(inpath)
 

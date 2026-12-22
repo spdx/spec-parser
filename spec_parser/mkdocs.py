@@ -73,25 +73,8 @@ def gen_mkdocs(model, outpath, cfg):
 
     filelines = []
     filelines.append("- model:")
-    # hardwired order of namespaces
-    for nsname in [
-        "Core",
-        "Software",
-        "Security",
-        "Licensing",
-        "SimpleLicensing",
-        "ExpandedLicensing",
-        "Dataset",
-        "AI",
-        "Build",
-        "Lite",
-        "Extension",
-        "Hardware",
-        "Service",
-        "SupplyChain",
-        "Operations",
-        "FunctionalSafety",
-    ]:
+
+    for nsname in model.namespace_order:
         if nsname in namespaces:
             filelines.extend(files[nsname])
             namespaces.remove(nsname)
