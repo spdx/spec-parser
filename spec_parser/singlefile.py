@@ -65,25 +65,7 @@ def gen_singlefile(model, outpath, cfg):
     output_file.write_text(f"<-- {cfg.autogen_header} -->\n", encoding="utf-8")
     _add_string("<!-- SPDX-License-Identifier: Community-Spec-1.0 -->\n\n")
 
-    # hardwired order of namespaces
-    for nsname in [
-        "Core",
-        "Software",
-        "Security",
-        "Licensing",
-        "SimpleLicensing",
-        "ExpandedLicensing",
-        "Dataset",
-        "AI",
-        "Build",
-        "Lite",
-        "Extension",
-        "Hardware",
-        "Service",
-        "SupplyChain",
-        "Operations",
-        "FunctionalSafety",
-    ]:
+    for nsname in model.namespace_order:
         if nsname in namespaces:
             f = p / nsname / f"{nsname}.md"
             _add_content(f)

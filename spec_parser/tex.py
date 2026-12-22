@@ -71,25 +71,7 @@ def gen_tex(model, outpath, cfg):
         files[nsn].extend(_gen_filelist(nsn, ns.datatypes, "Datatypes"))
 
     filelines = []
-    # hardwired order of namespaces
-    for nsname in [
-        "Core",
-        "Software",
-        "Security",
-        "Licensing",
-        "SimpleLicensing",
-        "ExpandedLicensing",
-        "Dataset",
-        "AI",
-        "Build",
-        "Lite",
-        "Extension",
-        "Hardware",
-        "Service",
-        "SupplyChain",
-        "Operations",
-        "FunctionalSafety",
-    ]:
+    for nsname in model.namespace_order:
         if nsname in namespaces:
             filelines.extend(files[nsname])
             namespaces.remove(nsname)
